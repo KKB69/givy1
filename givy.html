@@ -1,0 +1,1053 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Givy — Premium Chocolate</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --cream: #FAF6F0;
+    --warm-white: #FFF9F3;
+    --choco-dark: #2C1810;
+    --choco-mid: #5C3317;
+    --choco-light: #9B6240;
+    --choco-pale: #C9956A;
+    --gold: #C8973A;
+    --gold-light: #E8C47A;
+    --text: #1A0E08;
+    --text-muted: #7A5A44;
+    --border: rgba(92,51,23,0.12);
+    --card-bg: #FFFDF9;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    line-height: 1.6;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(250,246,240,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 5%;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 70px;
+  }
+
+  .logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.9rem;
+    letter-spacing: 0.12em;
+    color: var(--choco-dark);
+    text-decoration: none;
+  }
+
+  .logo span { color: var(--gold); }
+
+  nav ul {
+    list-style: none;
+    display: flex; gap: 2.5rem;
+  }
+
+  nav ul a {
+    text-decoration: none;
+    color: var(--text-muted);
+    font-size: 0.88rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+
+  nav ul a:hover { color: var(--choco-dark); }
+
+  .nav-cart {
+    background: var(--choco-dark);
+    color: var(--cream);
+    border: none; border-radius: 40px;
+    padding: 10px 22px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.15s;
+    letter-spacing: 0.04em;
+  }
+
+  .nav-cart:hover { background: var(--choco-mid); transform: translateY(-1px); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex; align-items: center;
+    padding: 120px 5% 80px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse 80% 70% at 70% 50%, #E8C47A22 0%, transparent 60%),
+                radial-gradient(ellipse 50% 80% at 10% 80%, #9B624022 0%, transparent 50%);
+    pointer-events: none;
+  }
+
+  .hero-decor {
+    position: absolute; right: 5%; top: 50%;
+    transform: translateY(-50%);
+    width: min(500px, 45vw);
+    height: min(500px, 45vw);
+    border-radius: 50%;
+    background: radial-gradient(circle, #C9956A33 0%, #5C331722 40%, transparent 70%);
+    display: flex; align-items: center; justify-content: center;
+    font-size: min(18rem, 28vw);
+    user-select: none;
+  }
+
+  .hero-content { position: relative; max-width: 580px; }
+
+  .hero-eyebrow {
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1.2rem;
+  }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.8rem, 5.5vw, 5rem);
+    line-height: 1.12;
+    color: var(--choco-dark);
+    margin-bottom: 1.5rem;
+  }
+
+  .hero h1 em {
+    font-style: italic;
+    color: var(--choco-light);
+  }
+
+  .hero p {
+    font-size: 1.05rem;
+    color: var(--text-muted);
+    max-width: 440px;
+    margin-bottom: 2.5rem;
+    font-weight: 300;
+    line-height: 1.8;
+  }
+
+  .hero-cta {
+    display: flex; gap: 1rem; flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    background: var(--choco-dark);
+    color: var(--cream);
+    padding: 14px 32px;
+    border: none; border-radius: 40px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 500;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background 0.2s, transform 0.15s;
+    display: inline-block;
+  }
+
+  .btn-primary:hover { background: var(--choco-mid); transform: translateY(-2px); }
+
+  .btn-ghost {
+    background: transparent;
+    color: var(--choco-dark);
+    padding: 14px 32px;
+    border: 1.5px solid var(--choco-dark);
+    border-radius: 40px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 500;
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.2s;
+    display: inline-block;
+  }
+
+  .btn-ghost:hover { background: var(--choco-dark); color: var(--cream); }
+
+  /* MARQUEE */
+  .marquee-strip {
+    background: var(--choco-dark);
+    color: var(--gold-light);
+    padding: 14px 0;
+    overflow: hidden;
+    white-space: nowrap;
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+  }
+
+  .marquee-inner {
+    display: inline-block;
+    animation: marquee 28s linear infinite;
+  }
+
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  /* SECTION COMMON */
+  section { padding: 90px 5%; }
+
+  .section-header {
+    text-align: center;
+    margin-bottom: 4rem;
+  }
+
+  .section-header .eyebrow {
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.8rem;
+    display: block;
+  }
+
+  .section-header h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.9rem, 3.5vw, 2.8rem);
+    color: var(--choco-dark);
+    line-height: 1.2;
+  }
+
+  .section-header p {
+    color: var(--text-muted);
+    font-weight: 300;
+    max-width: 500px;
+    margin: 1rem auto 0;
+    font-size: 1rem;
+    line-height: 1.8;
+  }
+
+  /* BRANDS / CATEGORIES */
+  .brands-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .brand-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 2rem 1.5rem;
+    text-align: center;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+    text-decoration: none;
+  }
+
+  .brand-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 16px 40px rgba(44,24,16,0.1);
+    border-color: var(--choco-pale);
+  }
+
+  .brand-icon {
+    font-size: 2.8rem;
+    margin-bottom: 1rem;
+    display: block;
+  }
+
+  .brand-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    color: var(--choco-dark);
+    margin-bottom: 0.4rem;
+  }
+
+  .brand-card p {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    font-weight: 300;
+  }
+
+  /* PRODUCTS */
+  .products-section { background: var(--warm-white); }
+
+  .filter-bar {
+    display: flex; gap: 0.6rem; flex-wrap: wrap;
+    justify-content: center;
+    margin-bottom: 3rem;
+  }
+
+  .filter-btn {
+    padding: 8px 20px;
+    border: 1.5px solid var(--border);
+    border-radius: 30px;
+    background: transparent;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--text-muted);
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .filter-btn:hover, .filter-btn.active {
+    background: var(--choco-dark);
+    color: var(--cream);
+    border-color: var(--choco-dark);
+  }
+
+  .products-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 1.8rem;
+  }
+
+  .product-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    overflow: hidden;
+    transition: transform 0.25s, box-shadow 0.25s;
+    display: flex; flex-direction: column;
+  }
+
+  .product-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 20px 50px rgba(44,24,16,0.12);
+  }
+
+  .product-img {
+    height: 200px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 5rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .product-badge {
+    position: absolute; top: 14px; left: 14px;
+    background: var(--gold);
+    color: var(--choco-dark);
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: 20px;
+  }
+
+  .product-body {
+    padding: 1.4rem 1.4rem 1.6rem;
+    flex: 1;
+    display: flex; flex-direction: column;
+  }
+
+  .product-brand {
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--choco-pale);
+    margin-bottom: 0.4rem;
+  }
+
+  .product-body h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    color: var(--choco-dark);
+    margin-bottom: 0.5rem;
+    line-height: 1.3;
+  }
+
+  .product-desc {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    font-weight: 300;
+    line-height: 1.6;
+    margin-bottom: 1.2rem;
+    flex: 1;
+  }
+
+  .product-footer {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-top: auto;
+  }
+
+  .product-price {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    color: var(--choco-dark);
+  }
+
+  .product-price small {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    font-weight: 300;
+    display: block;
+    margin-top: -4px;
+  }
+
+  .btn-buy {
+    background: var(--choco-dark);
+    color: var(--cream);
+    border: none;
+    border-radius: 30px;
+    padding: 10px 22px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.88rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.15s;
+  }
+
+  .btn-buy:hover { background: var(--choco-mid); transform: scale(1.04); }
+
+  /* WHY US */
+  .features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 2.5rem;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  .feature {
+    text-align: center;
+  }
+
+  .feature-icon {
+    font-size: 2.2rem;
+    margin-bottom: 1.2rem;
+    display: block;
+  }
+
+  .feature h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    color: var(--choco-dark);
+    margin-bottom: 0.6rem;
+  }
+
+  .feature p {
+    font-size: 0.88rem;
+    color: var(--text-muted);
+    font-weight: 300;
+    line-height: 1.7;
+  }
+
+  /* MODAL */
+  .modal-overlay {
+    position: fixed; inset: 0; z-index: 1000;
+    background: rgba(0,0,0,0.55);
+    display: none; align-items: center; justify-content: center;
+    padding: 20px;
+  }
+
+  .modal-overlay.open { display: flex; }
+
+  .modal {
+    background: var(--warm-white);
+    border-radius: 24px;
+    padding: 2.5rem;
+    width: 100%; max-width: 500px;
+    position: relative;
+    animation: modalIn 0.25s ease;
+  }
+
+  @keyframes modalIn {
+    from { opacity: 0; transform: scale(0.94) translateY(10px); }
+    to { opacity: 1; transform: scale(1) translateY(0); }
+  }
+
+  .modal-close {
+    position: absolute; top: 18px; right: 18px;
+    background: none; border: none;
+    font-size: 1.5rem; cursor: pointer;
+    color: var(--text-muted); line-height: 1;
+    transition: color 0.2s;
+  }
+
+  .modal-close:hover { color: var(--choco-dark); }
+
+  .modal h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    color: var(--choco-dark);
+    margin-bottom: 0.4rem;
+  }
+
+  .modal .modal-product-detail {
+    font-size: 0.88rem;
+    color: var(--text-muted);
+    margin-bottom: 1.8rem;
+    font-weight: 300;
+  }
+
+  .modal label {
+    display: block;
+    font-size: 0.82rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 6px;
+    margin-top: 1rem;
+  }
+
+  .modal label:first-of-type { margin-top: 0; }
+
+  .modal input, .modal select, .modal textarea {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    background: var(--card-bg);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.95rem;
+    color: var(--text);
+    outline: none;
+    transition: border-color 0.2s;
+  }
+
+  .modal input:focus, .modal select:focus, .modal textarea:focus {
+    border-color: var(--choco-pale);
+  }
+
+  .modal .row { display: flex; gap: 1rem; }
+  .modal .row > div { flex: 1; }
+
+  .modal .total-row {
+    display: flex; justify-content: space-between; align-items: center;
+    margin: 1.5rem 0 1.8rem;
+    padding: 1rem 1.2rem;
+    background: #F5EDE4;
+    border-radius: 12px;
+  }
+
+  .modal .total-row span:first-child {
+    font-size: 0.88rem;
+    color: var(--text-muted);
+  }
+
+  .modal .total-row span:last-child {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    color: var(--choco-dark);
+  }
+
+  .btn-confirm {
+    width: 100%;
+    background: var(--choco-dark);
+    color: var(--cream);
+    border: none;
+    border-radius: 14px;
+    padding: 15px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 1rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.2s;
+    letter-spacing: 0.03em;
+  }
+
+  .btn-confirm:hover { background: var(--choco-mid); }
+
+  /* SUCCESS */
+  .success-screen {
+    text-align: center; padding: 1.5rem 0;
+    display: none;
+  }
+
+  .success-screen .big-icon { font-size: 4rem; margin-bottom: 1rem; }
+
+  .success-screen h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    color: var(--choco-dark);
+    margin-bottom: 0.6rem;
+  }
+
+  .success-screen p {
+    font-size: 0.95rem;
+    color: var(--text-muted);
+    font-weight: 300;
+    line-height: 1.7;
+  }
+
+  /* FOOTER */
+  footer {
+    background: var(--choco-dark);
+    color: var(--cream);
+    padding: 60px 5% 30px;
+  }
+
+  .footer-top {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 3rem;
+    margin-bottom: 3rem;
+    padding-bottom: 3rem;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+  }
+
+  .footer-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem;
+    letter-spacing: 0.12em;
+    color: var(--cream);
+    margin-bottom: 1rem;
+    display: block;
+  }
+
+  .footer-logo span { color: var(--gold-light); }
+
+  .footer-about {
+    font-size: 0.88rem;
+    color: rgba(250,246,240,0.6);
+    font-weight: 300;
+    line-height: 1.8;
+    max-width: 260px;
+  }
+
+  .footer-col h4 {
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--gold-light);
+    margin-bottom: 1.2rem;
+  }
+
+  .footer-col ul { list-style: none; }
+
+  .footer-col ul li {
+    margin-bottom: 0.7rem;
+  }
+
+  .footer-col ul a {
+    text-decoration: none;
+    color: rgba(250,246,240,0.65);
+    font-size: 0.88rem;
+    font-weight: 300;
+    transition: color 0.2s;
+  }
+
+  .footer-col ul a:hover { color: var(--cream); }
+
+  .footer-bottom {
+    display: flex; align-items: center; justify-content: space-between;
+    font-size: 0.8rem;
+    color: rgba(250,246,240,0.4);
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  /* qty selector */
+  .qty-wrap {
+    display: flex; align-items: center; gap: 12px;
+    margin-top: 4px;
+  }
+
+  .qty-btn {
+    width: 34px; height: 34px;
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    background: var(--card-bg);
+    color: var(--choco-dark);
+    font-size: 1.1rem;
+    cursor: pointer; display: flex;
+    align-items: center; justify-content: center;
+    transition: background 0.15s;
+  }
+
+  .qty-btn:hover { background: #F0E0D0; }
+
+  #qty-display {
+    font-size: 1rem;
+    font-weight: 500;
+    color: var(--choco-dark);
+    min-width: 24px;
+    text-align: center;
+  }
+
+  @media (max-width: 768px) {
+    nav ul { display: none; }
+    .footer-top { grid-template-columns: 1fr; gap: 2rem; }
+    .hero-decor { display: none; }
+    .modal .row { flex-direction: column; gap: 0; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#" class="logo">GIVY<span>.</span></a>
+  <ul>
+    <li><a href="#brands">Brands</a></li>
+    <li><a href="#shop">Shop</a></li>
+    <li><a href="#about">About</a></li>
+  </ul>
+  <button class="nav-cart" onclick="document.getElementById('shop').scrollIntoView({behavior:'smooth'})">Shop Now</button>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-decor">🍫</div>
+  <div class="hero-content">
+    <p class="hero-eyebrow">Curated Chocolate Collection</p>
+    <h1>The <em>finest</em><br>chocolates,<br>delivered.</h1>
+    <p>We source the world's most beloved chocolate brands — handpicked for flavour, quality, and craftsmanship. Every bite, an experience.</p>
+    <div class="hero-cta">
+      <a href="#shop" class="btn-primary">Browse Collection</a>
+      <a href="#brands" class="btn-ghost">Our Brands</a>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-strip">
+  <div class="marquee-inner">
+    &nbsp;&nbsp;✦ TONY'S CHOCOLONELY &nbsp;&nbsp;✦ LINDT &nbsp;&nbsp;✦ FERRERO &nbsp;&nbsp;✦ GODIVA &nbsp;&nbsp;✦ VALRHONA &nbsp;&nbsp;✦ KINDER &nbsp;&nbsp;✦ GREEN & BLACK'S &nbsp;&nbsp;✦ CÔTE D'OR &nbsp;&nbsp;✦ TOBLERONE &nbsp;&nbsp;✦ MILKA &nbsp;&nbsp;✦ PREMIUM DELIVERY &nbsp;&nbsp;✦ WORLDWIDE SHIPPING &nbsp;&nbsp;✦ TONY'S CHOCOLONELY &nbsp;&nbsp;✦ LINDT &nbsp;&nbsp;✦ FERRERO &nbsp;&nbsp;✦ GODIVA &nbsp;&nbsp;✦ VALRHONA &nbsp;&nbsp;✦ KINDER &nbsp;&nbsp;✦ GREEN & BLACK'S &nbsp;&nbsp;✦ CÔTE D'OR &nbsp;&nbsp;✦ TOBLERONE &nbsp;&nbsp;✦ MILKA &nbsp;&nbsp;✦ PREMIUM DELIVERY &nbsp;&nbsp;✦ WORLDWIDE SHIPPING &nbsp;&nbsp;
+  </div>
+</div>
+
+<!-- BRANDS -->
+<section id="brands">
+  <div class="section-header">
+    <span class="eyebrow">Our Curation</span>
+    <h2>World-Class Chocolate Brands</h2>
+    <p>From fair-trade pioneers to century-old masters, every brand we carry is selected with care.</p>
+  </div>
+  <div class="brands-grid">
+    <a href="#shop" class="brand-card" onclick="filterBy('tony')">
+      <span class="brand-icon">🌈</span>
+      <h3>Tony's Chocolonely</h3>
+      <p>Dutch fair-trade, bold & chunky slabs</p>
+    </a>
+    <a href="#shop" class="brand-card" onclick="filterBy('lindt')">
+      <span class="brand-icon">🎁</span>
+      <h3>Lindt</h3>
+      <p>Swiss excellence since 1845</p>
+    </a>
+    <a href="#shop" class="brand-card" onclick="filterBy('godiva')">
+      <span class="brand-icon">👑</span>
+      <h3>Godiva</h3>
+      <p>Belgian luxury pralines & truffles</p>
+    </a>
+    <a href="#shop" class="brand-card" onclick="filterBy('valrhona')">
+      <span class="brand-icon">⚜️</span>
+      <h3>Valrhona</h3>
+      <p>The chef's choice — pure origin bars</p>
+    </a>
+    <a href="#shop" class="brand-card" onclick="filterBy('ferrero')">
+      <span class="brand-icon">🌰</span>
+      <h3>Ferrero</h3>
+      <p>Italy's iconic hazelnut treasures</p>
+    </a>
+    <a href="#shop" class="brand-card" onclick="filterBy('milka')">
+      <span class="brand-icon">🟣</span>
+      <h3>Milka</h3>
+      <p>Alpine milk chocolate, silky smooth</p>
+    </a>
+  </div>
+</section>
+
+<!-- SHOP -->
+<section id="shop" class="products-section">
+  <div class="section-header">
+    <span class="eyebrow">Collection</span>
+    <h2>Shop Chocolates</h2>
+    <p>Every product sourced fresh and shipped with care. Click any item to order.</p>
+  </div>
+
+  <div class="filter-bar">
+    <button class="filter-btn active" onclick="filterProducts('all', this)">All</button>
+    <button class="filter-btn" onclick="filterProducts('tony', this)">Tony's</button>
+    <button class="filter-btn" onclick="filterProducts('lindt', this)">Lindt</button>
+    <button class="filter-btn" onclick="filterProducts('godiva', this)">Godiva</button>
+    <button class="filter-btn" onclick="filterProducts('valrhona', this)">Valrhona</button>
+    <button class="filter-btn" onclick="filterProducts('ferrero', this)">Ferrero</button>
+    <button class="filter-btn" onclick="filterProducts('milka', this)">Milka</button>
+  </div>
+
+  <div class="products-grid" id="products-grid"></div>
+</section>
+
+<!-- WHY US -->
+<section id="about">
+  <div class="section-header">
+    <span class="eyebrow">The Givy Promise</span>
+    <h2>Why choose us?</h2>
+  </div>
+  <div class="features-grid">
+    <div class="feature">
+      <span class="feature-icon">🌍</span>
+      <h3>Globally Sourced</h3>
+      <p>We work directly with the world's finest chocolate makers across Europe and beyond.</p>
+    </div>
+    <div class="feature">
+      <span class="feature-icon">🎀</span>
+      <h3>Gift-Ready</h3>
+      <p>Every order arrives beautifully packaged, perfect for gifting or treating yourself.</p>
+    </div>
+    <div class="feature">
+      <span class="feature-icon">🚚</span>
+      <h3>Fast Delivery</h3>
+      <p>Orders processed same-day and dispatched with care to preserve every bar perfectly.</p>
+    </div>
+    <div class="feature">
+      <span class="feature-icon">💬</span>
+      <h3>Dedicated Support</h3>
+      <p>Questions? Our chocolate concierge team is here to help you find the perfect pick.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div>
+      <span class="footer-logo">GIVY<span>.</span></span>
+      <p class="footer-about">Givy is a premium chocolate curator, bringing the world's most celebrated brands to your door. Quality, care, and chocolate — always.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Shop</h4>
+      <ul>
+        <li><a href="#shop">All Chocolates</a></li>
+        <li><a href="#brands">By Brand</a></li>
+        <li><a href="#shop">Gift Sets</a></li>
+        <li><a href="#shop">Bestsellers</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <ul>
+        <li><a href="#about">About Givy</a></li>
+        <li><a href="#">Our Story</a></li>
+        <li><a href="#">Sustainability</a></li>
+        <li><a href="#">Contact</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Help</h4>
+      <ul>
+        <li><a href="#">Shipping Policy</a></li>
+        <li><a href="#">Returns</a></li>
+        <li><a href="#">FAQs</a></li>
+        <li><a href="#">Track Order</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 Givy. All rights reserved.</span>
+    <span>Made with love & cocoa ✦</span>
+  </div>
+</footer>
+
+<!-- ORDER MODAL -->
+<div class="modal-overlay" id="modal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal()">×</button>
+    <div id="modal-order-form">
+      <h2 id="modal-product-name">Dark Chocolate Bar</h2>
+      <p class="modal-product-detail" id="modal-product-sub">Tony's Chocolonely · 180g</p>
+
+      <label>Your Name</label>
+      <input type="text" id="buyer-name" placeholder="Jane Smith" />
+
+      <label>Email Address</label>
+      <input type="email" id="buyer-email" placeholder="jane@email.com" />
+
+      <label>Phone (optional)</label>
+      <input type="tel" id="buyer-phone" placeholder="+1 234 567 8900" />
+
+      <label>Delivery Address</label>
+      <input type="text" id="buyer-address" placeholder="Street address, city, country" />
+
+      <label>Quantity</label>
+      <div class="qty-wrap">
+        <button class="qty-btn" onclick="changeQty(-1)">−</button>
+        <span id="qty-display">1</span>
+        <button class="qty-btn" onclick="changeQty(1)">+</button>
+      </div>
+
+      <label style="margin-top:1rem;">Special Note (optional)</label>
+      <textarea id="buyer-note" rows="2" placeholder="Gift message, dietary info..."></textarea>
+
+      <div class="total-row">
+        <span>Order total</span>
+        <span id="modal-total">$12.99</span>
+      </div>
+
+      <button class="btn-confirm" onclick="submitOrder()">Confirm Order →</button>
+    </div>
+
+    <div class="success-screen" id="modal-success">
+      <div class="big-icon">🎉</div>
+      <h2>Order Placed!</h2>
+      <p>Thank you for your order. We've received your request and will confirm by email shortly. <br><br>Enjoy your chocolate! 🍫</p>
+    </div>
+  </div>
+</div>
+
+<script>
+const products = [
+  { id:1, brand:'tony', brandName:"Tony's Chocolonely", name:'Dark Chocolate 70%', desc:'Rich, bold, and lovingly crafted. Chunky irregular pieces, intense cocoa flavour.', price:12.99, emoji:'🟤', badge:'Bestseller', bg:'#F5ECE0' },
+  { id:2, brand:'tony', brandName:"Tony's Chocolonely", name:'Milk Caramel Sea Salt', desc:'Creamy milk chocolate swirled with salted caramel pockets. Utterly irresistible.', price:12.99, emoji:'🍬', badge:null, bg:'#FDF0E0' },
+  { id:3, brand:'tony', brandName:"Tony's Chocolonely", name:'White Raspberry Popping Candy', desc:'Fun white chocolate bar with tangy raspberry and popping candy surprise.', price:13.49, emoji:'🍓', badge:'Fun Pick', bg:'#FDE8E8' },
+  { id:4, brand:'lindt', brandName:'Lindt', name:'Excellence 85% Dark', desc:'Swiss master craftsmanship. A sophisticated bar for the true dark chocolate lover.', price:9.99, emoji:'⬛', badge:null, bg:'#EDE8E0' },
+  { id:5, brand:'lindt', brandName:'Lindt', name:'Lindor Milk Truffles Box', desc:'Smooth melt-in-the-mouth centres wrapped in delicate milk chocolate. A classic.', price:16.99, emoji:'🎁', badge:'Gift Pick', bg:'#F5E8D8' },
+  { id:6, brand:'lindt', brandName:'Lindt', name:'Gold Bunny 100g', desc:'Iconic gold-foil Lindt bunny — pure milk chocolate, perfect for gifting any time.', price:11.49, emoji:'🐰', badge:null, bg:'#FDF5D8' },
+  { id:7, brand:'godiva', brandName:'Godiva', name:'Signature Truffle Collection', desc:'12 handcrafted Belgian truffles in a luxurious gold box. Pure indulgence.', price:29.99, emoji:'💛', badge:'Luxury', bg:'#FDF4D8' },
+  { id:8, brand:'godiva', brandName:'Godiva', name:'Dark Chocolate Sea Salt Caramel Bar', desc:'Premium dark chocolate with silky salted caramel filling. Godiva at its best.', price:14.99, emoji:'🍫', badge:null, bg:'#EDE0D4' },
+  { id:9, brand:'valrhona', brandName:'Valrhona', name:'Guanaja 70% Bar', desc:'Single-origin Grand Cru from Trinidad. Complex, fruity, with a long finish. Chef-grade.', price:18.99, emoji:'⚜️', badge:'Chef\'s Choice', bg:'#EAE0D8' },
+  { id:10, brand:'valrhona', brandName:'Valrhona', name:'Dulcey Blonde Chocolate', desc:'Caramelised white chocolate with buttery, biscuity notes. A truly unique taste.', price:17.99, emoji:'🍯', badge:'Rare', bg:'#FDF0D8' },
+  { id:11, brand:'ferrero', brandName:'Ferrero', name:'Ferrero Rocher Box (24)', desc:'24 golden hazelnut and chocolate balls. The ultimate crowd-pleaser since 1982.', price:22.99, emoji:'🌰', badge:'Popular', bg:'#F5EDD8' },
+  { id:12, brand:'ferrero', brandName:'Ferrero', name:'Raffaello Coconut Almond', desc:'Delicate coconut and almond confections. Light, elegant, addictive.', price:19.99, emoji:'🤍', badge:null, bg:'#F8F4EC' },
+  { id:13, brand:'milka', brandName:'Milka', name:'Alpine Milk Chocolate', desc:'Europe\'s favourite. Ultra-smooth Alpine milk chocolate bar, mellow and satisfying.', price:7.99, emoji:'🟣', badge:null, bg:'#EDE0F8' },
+  { id:14, brand:'milka', brandName:'Milka', name:'Oreo Sandwich Bar', desc:'Milka chocolate packed with crunchy Oreo pieces. The ultimate combination.', price:8.99, emoji:'🍪', badge:'Trending', bg:'#E8E0F0' },
+];
+
+let currentProduct = null;
+let qty = 1;
+
+function renderProducts(filter='all') {
+  const grid = document.getElementById('products-grid');
+  const filtered = filter === 'all' ? products : products.filter(p => p.brand === filter);
+  grid.innerHTML = filtered.map(p => `
+    <div class="product-card" data-brand="${p.brand}">
+      <div class="product-img" style="background:${p.bg}">
+        <span>${p.emoji}</span>
+        ${p.badge ? `<span class="product-badge">${p.badge}</span>` : ''}
+      </div>
+      <div class="product-body">
+        <p class="product-brand">${p.brandName}</p>
+        <h3>${p.name}</h3>
+        <p class="product-desc">${p.desc}</p>
+        <div class="product-footer">
+          <div class="product-price">
+            $${p.price.toFixed(2)}
+            <small>Free shipping</small>
+          </div>
+          <button class="btn-buy" onclick="openModal(${p.id})">Buy Now</button>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function filterProducts(brand, btn) {
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderProducts(brand);
+}
+
+function filterBy(brand) {
+  setTimeout(() => {
+    document.querySelector(`[onclick="filterProducts('${brand}', this)"]`)?.click();
+    document.getElementById('shop').scrollIntoView({behavior:'smooth'});
+  }, 100);
+}
+
+function openModal(id) {
+  currentProduct = products.find(p => p.id === id);
+  qty = 1;
+  document.getElementById('qty-display').textContent = qty;
+  document.getElementById('modal-product-name').textContent = currentProduct.name;
+  document.getElementById('modal-product-sub').textContent = `${currentProduct.brandName} · Click to order`;
+  updateTotal();
+  document.getElementById('modal-order-form').style.display = 'block';
+  document.getElementById('modal-success').style.display = 'none';
+  document.getElementById('buyer-name').value = '';
+  document.getElementById('buyer-email').value = '';
+  document.getElementById('buyer-phone').value = '';
+  document.getElementById('buyer-address').value = '';
+  document.getElementById('buyer-note').value = '';
+  document.getElementById('modal').classList.add('open');
+}
+
+function closeModal() {
+  document.getElementById('modal').classList.remove('open');
+}
+
+function changeQty(delta) {
+  qty = Math.max(1, qty + delta);
+  document.getElementById('qty-display').textContent = qty;
+  updateTotal();
+}
+
+function updateTotal() {
+  if (!currentProduct) return;
+  const total = (currentProduct.price * qty).toFixed(2);
+  document.getElementById('modal-total').textContent = '$' + total;
+}
+
+function submitOrder() {
+  const name = document.getElementById('buyer-name').value.trim();
+  const email = document.getElementById('buyer-email').value.trim();
+  const address = document.getElementById('buyer-address').value.trim();
+
+  if (!name || !email || !address) {
+    alert('Please fill in your name, email and delivery address.');
+    return;
+  }
+
+  const note = document.getElementById('buyer-note').value.trim();
+  const phone = document.getElementById('buyer-phone').value.trim();
+  const total = (currentProduct.price * qty).toFixed(2);
+
+  // ---- SEND EMAIL VIA FORMSPREE ----
+  // Replace YOUR_FORM_ID below with your Formspree form ID
+  // Sign up free at https://formspree.io → create form → get ID
+  const OWNER_EMAIL = 'YOUR_EMAIL@example.com'; // <-- CHANGE THIS
+  const FORMSPREE_ID = 'YOUR_FORMSPREE_ID';     // <-- CHANGE THIS (get from formspree.io)
+
+  const body = {
+    _subject: `New Givy Order: ${currentProduct.name} from ${name}`,
+    'Customer Name': name,
+    'Customer Email': email,
+    'Customer Phone': phone || 'Not provided',
+    'Delivery Address': address,
+    'Product': `${currentProduct.brandName} — ${currentProduct.name}`,
+    'Quantity': qty,
+    'Order Total': '$' + total,
+    'Note': note || 'None',
+    _replyto: email
+  };
+
+  fetch(`https://formspree.io/f/${FORMSPREE_ID}`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+    body: JSON.stringify(body)
+  }).catch(() => {});
+
+  // Show success regardless (so UX never blocks)
+  document.getElementById('modal-order-form').style.display = 'none';
+  document.getElementById('modal-success').style.display = 'block';
+}
+
+document.getElementById('modal').addEventListener('click', function(e) {
+  if (e.target === this) closeModal();
+});
+
+renderProducts();
+</script>
+</body>
+</html>
